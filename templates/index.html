@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FootPredict – prognozy wyników piłkarskich oparte na modelu statystycznym Poissona. Nadchodzące mecze top lig europejskich." />
+  <title>FootPredict – Prognozy Meczów</title>
+
+  <!-- Favicon emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ─── HEADER ─── -->
+  <header class="header">
+    <div class="header-inner">
+
+      <a class="logo" href="/">
+        <span class="logo-ball">⚽</span>
+        <span class="logo-text">Foot<span class="accent">Predict</span></span>
+      </a>
+
+      <!-- Search box — środek headera, standard UX dla serwisów sportowych -->
+      <div class="header-search">
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Szukaj drużyny…"
+            autocomplete="off"
+            oninput="onSearchInput(this.value)"
+          />
+          <button class="search-clear" id="search-clear" onclick="clearSearch()" title="Wyczyść">✕</button>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span class="live-badge">
+          <span class="live-dot"></span>
+          Live Data
+        </span>
+        <span id="last-refresh" style="font-size:11px; color: var(--text-muted)"></span>
+        <button class="refresh-btn" id="refresh-btn" onclick="loadMatches(true)" title="Odśwież dane">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Odśwież
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ─── MAIN CONTENT ─── -->
+  <main class="main">
+
+    <!-- Nagłówek strony -->
+    <div class="page-hero">
+      <div class="page-hero-text">
+        <h1>Nadchodzące mecze + Prognozy</h1>
+        <p>Najbliższe 7 dni · Top ligi europejskie · Dane live z football-data.org</p>
+      </div>
+      <div class="model-badge">
+        📊 Model: Rozkład Poissona
+      </div>
+    </div>
+
+    <!-- Statystyki (wypełniane przez JS) -->
+    <div class="stats-strip" id="stats-strip">
+      <div class="stat-pill" style="opacity:0.4">Ładowanie…</div>
+    </div>
+
+    <!-- Legenda -->
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot" style="background: var(--color-home)"></div>
+        Wygrana gospodarzy (1)
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: var(--color-draw)"></div>
+        Remis (X)
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: var(--color-away)"></div>
+        Wygrana gości (2)
+      </div>
+      <div class="legend-item" style="margin-left: auto; font-style: italic; font-size: 11px; color: var(--text-muted)">
+        xG = Expected Goals (oczekiwana liczba bramek)
+      </div>
+    </div>
+
+    <!-- Pasek nawigacji po datach (wypełniany przez JS) -->
+    <div class="date-nav-wrap">
+      <div id="date-nav" class="date-nav"></div>
+    </div>
+
+    <!-- Filtry ligowe (wypełniane przez JS) -->
+    <div class="filters-wrap">
+      <div class="filters" id="filters">
+        <button class="filter-btn active">Wszystkie</button>
+      </div>
+    </div>
+
+    <!-- Główna treść: mecze (wypełniana przez JS) -->
+    <div id="content">
+      <div class="loading-wrap">
+        <div class="spinner"></div>
+        <span>Pobieranie meczów i obliczanie prognoz…</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <p>
+      <strong>FootPredict</strong> – projekt demonstracyjny ·
+      Dane: <a href="https://www.football-data.org" target="_blank">football-data.org</a> ·
+      Model predykcji: Rozkład Poissona (Dixon-Coles inspired)
+    </p>
+    <p style="margin-top: 4px">
+      ⚠️ Prognozy mają charakter <strong>wyłącznie informacyjny</strong> i statystyczny.
+      Nie stanowią porady bukmacherskiej.
+    </p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/static/script.js"></script>
+
+</body>
+</html>
